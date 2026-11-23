@@ -6318,7 +6318,7 @@ projects:
   db: openshell
   icon: openshell
   org: OpenShell
-  repo: NVIDIA/OpenShell
+  repo: ai-openshell/openshell
   cronTest: 58 2,8,14,20 * * *
   cronProd: 45 1,7,13,19 * * *
   affCronTest: 37 5 13 * *
