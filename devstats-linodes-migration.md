@@ -269,7 +269,7 @@ was checked against:
 | Memory really used | prod leader: shmem 510 GiB + cache; test leader: shmem 200 GiB (cgroup v2, page cache dominates) |
 | FDW | server `affiliations` → LOCAL socket `/var/run/postgresql` (shared affs DB is inside each cluster; 11 foreign tables in allprj) |
 | Backups | CJs live: prod `45 2 10,20 * *`, test `45 2 8,15,22,28 * *`, not suspended; 2Ti RWX NFS PV; 149 GB / 792 files, freshest 2026-08-10; served by `devstats-static-default` at `/usr/share/nginx/html/backups` |
-| affs-import | `devstats-{prod,test}-affs-import` releases → daily `import_affs_shared.sh` cron (prod 02:10, test 01:10) |
+| affs-import | `devstats-{prod,test}-affs-import` releases → daily `import_affs_shared.sh` cron (prod 09:10, test 01:10) |
 | Vacuum | NO vacuum cronjob anywhere (skipVacuum=1 everywhere) |
 | Scale | prod: 1235 pods, 486 CJs, 247 deploys, 252 svcs, 242 grafanas, 8 ingresses; test: 76 pods, 26 CJs, 2 ingresses; per-node requests ≈66 CPU / ≈260Gi |
 | Storage | openebs 3.10.0 (hostpath default SC) + nfs-provisioner 0.11.0; cert-manager v1.19.2; ingress-nginx 4.13.3 |
@@ -902,7 +902,7 @@ exit; helm delete -n devstats-prod devstats-prod-debug
 Finish:
 
 ```bash
-./akamai/deploy-devstats-prod.sh affs-import # devstats-prod-affs-import: daily import_affs_shared.sh cron (live: 10 2 * * *)
+./akamai/deploy-devstats-prod.sh affs-import # devstats-prod-affs-import: daily import_affs_shared.sh cron (live: 10 9 * * *)
 ./akamai/deploy-devstats-prod.sh api
 ./akamai/deploy-devstats-prod.sh backups     # then k edit cj devstats-backups: schedule 45 2 10,20 * *  - keep suspended
 # NOTE (live-verified): NO vacuum cronjob exists on OCI in either namespace (skipVacuum=1

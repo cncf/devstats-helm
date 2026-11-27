@@ -101,7 +101,7 @@ case "${PHASE}" in
     ;;
   affs-import)
     # Live-verified release devstats-prod-affs-import (helm get values 2026-08-18):
-    # enables the daily devstats-affiliations-import cronjob (import_affs_shared.sh, 10 2 * * *)
+    # enables the daily devstats-affiliations-import cronjob (import_affs_shared.sh, 10 9 * * *)
     helm install devstats-prod-affs-import "${CHART}" -n "${NS}" --set "namespace=${NS},$(skips_except),skipAffiliationsImport=,affiliationsDB=affiliations,prodServer=1,testServer="
     ;;
   api)

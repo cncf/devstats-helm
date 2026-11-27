@@ -206,7 +206,9 @@ affiliationsDB: 'affiliations'
 affiliationsImage: 'lukaszgryglicki/devstats-prod-rust'
 affiliationsImportCheckSHA: '1'
 affiliationsImportCommand: './devstats-helm/import_affs_shared.sh'
-affiliationsImportCron: '10 2 * * *'
+# A new github_users.json empties the shared affiliations tables for minutes: keep the prod import clear of every project's
+# first sync of the day (tags/columns): 00:00-06:10; OpenTelemetry 07:49; All CNCF 09:58 (tags ~14:40); Jenkins 17:17; All CDF 20:16; Istio 22:35 UTC.
+affiliationsImportCron: '10 9 * * *'
 affiliationsImportCronTest: '10 1 * * *'
 affiliationsImportGetAffsFiles: '1'
 affiliationsImportPodName: 'devstats-affiliations-import'
