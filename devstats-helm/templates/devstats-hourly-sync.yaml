@@ -99,6 +99,8 @@ spec:
               value: '{{ $root.Values.skipReconcile }}'
             - name: GHA2DB_SKIP_OPENDIGGER
               value: '{{ $root.Values.skipOpenDigger }}'
+            - name: GHA2DB_LATE_DATA_HOURS
+              value: '{{ $root.Values.lateDataHours }}'
             - name: GHA2DB_GHAPISKIPCOMMENTS
               value: '{{ $root.Values.ghapiSkipComments }}'
             - name: GHA2DB_GHAPISKIPREVIEWS

@@ -102,6 +102,7 @@
 # skipGetRepos: '1'
 # skipReconcile: '1'
 # skipOpenDigger: '1'
+# lateDataHours: '24'
 # overwritePostgresCommand: true
 # postgresCommand: 'sleep'
 # postgresCommandArgs:
@@ -371,6 +372,8 @@ skipGHA: ''
 skipReconcile: ''
 # Set to 1 to skip OpenDigger in gha2db (GH Archive only). Empty: gha2db stores the union of GH Archive and OpenDigger (the default).
 skipOpenDigger: ''
+# gha2db_sync calculates time series again from the oldest hour that got new events or commits in the sync, when it is at most this many hours before the newest calculated hour. Empty: the tool default (48). 0: off.
+lateDataHours: ''
 skipRand: ''
 patroniLoopWait: 15
 patroniTtl: 60
