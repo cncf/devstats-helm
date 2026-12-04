@@ -73,6 +73,8 @@ spec:
       value: '{{ $root.Values.ghaAPISkip }}'
     - name: GHA2DB_RECONCILESKIP
       value: '{{ $root.Values.skipReconcile }}'
+    - name: GHA2DB_SKIP_OPENDIGGER
+      value: '{{ $root.Values.skipOpenDigger }}'
     - name: GHA2DB_NCPUS
       value: '{{ $root.Values.nCPUs }}'
     - name: GHA2DB_GHAPISKIPISSUES

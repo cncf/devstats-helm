@@ -101,6 +101,7 @@
 # skipECFRGReset: '1'
 # skipGetRepos: '1'
 # skipReconcile: '1'
+# skipOpenDigger: '1'
 # overwritePostgresCommand: true
 # postgresCommand: 'sleep'
 # postgresCommandArgs:
@@ -368,6 +369,8 @@ skipGetRepos: ''
 skipGHA: ''
 # Set to 1 to skip the reconcile_dbs step in gha2db_sync (set for the non-important devstats-test namespace which has no synced allprj).
 skipReconcile: ''
+# Set to 1 to skip OpenDigger in gha2db (GH Archive only). Empty: gha2db stores the union of GH Archive and OpenDigger (the default).
+skipOpenDigger: ''
 skipRand: ''
 patroniLoopWait: 15
 patroniTtl: 60
