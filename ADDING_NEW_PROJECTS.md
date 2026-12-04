@@ -50,7 +50,8 @@
 3. Go to `cncf/devstats-docker-images`:
 
 - Consider upgrading Grafana: `vim ./images/Dockerfile.grafana`.
-- Run `[RUST=1] DOCKER_USER=... [SKIP_TESTS=1] SKIP_PATRONI=1 ./images/build_images.sh` to build a new images.
+- Commit and push all repositories, then build and push the images: follow `BUILDING_IMAGES.md` in `cncf/devstats-docker-images` step by step (it needs Linux with Docker: on a FreeBSD host use the Ubuntu bhyve VM). Pushing is deploying: every CronJob run that starts after the push uses the new images.
+- In short: `TAG=MMDD DOCKER_USER=... nohup setsid bash -lc ./images/build_all_images.sh > /dev/null 2>&1 < /dev/null &` builds and pushes all images (the `-rust` ones first); a single run by hand is `[RUST=1] DOCKER_USER=... [SKIP_TESTS=1] SKIP_PATRONI=1 ./images/build_images.sh`.
 - Eventually run `[RUST=1] DOCKER_USER=... ./images/remove_images.sh` to remove image(s) locally (new image is pushed to the Docker Hub).
 
 

@@ -6522,9 +6522,9 @@ projects:
   org: agentregistry
   repo: agentregistry-dev/agentregistry
   cronTest: 58 2,8,14,20 * * *
-  cronProd: "36 0,6,12,18 * * *"
+  cronProd: "47 1,7,13,19 * * *"
   affCronTest: 37 5 13 * *
-  affCronProd: "36 3 8 * *"
+  affCronProd: "47 10 11 * *"
   affSkipTemp: "1"
   disk: 1Gi
   domains: [0, 1, 0, 0]
