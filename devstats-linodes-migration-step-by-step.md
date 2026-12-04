@@ -1589,10 +1589,11 @@ cd ~/dev/go/src/github.com/cncf/devstats        # adjust to your checkout
 # equivalent to ADDING_NEW_PROJECTS.md "Update shared Grafana data"):
 # (needs the three binaries built in ../devstatscode - run `make` there if missing)
 ./devel/create_grafana_shared_data.sh           # writes ./devstats-grafana.tar
-scp devstats-grafana.tar root@$MASTER_IP:/root/
+gzip -9 devstats-grafana.tar                    # the static pods have gzip, not xz
 ```
 
-Unpack ONCE PER NAMESPACE **[master]** - all pods in a namespace (both static deployments
+Unpack ONCE PER NAMESPACE **[workstation]** (same shell; the Linode contexts of §1.9b, no copy
+to the master is needed) - all pods in a namespace (both static deployments
 AND every grafana pod, which mounts it at `/root`) share the same `devstats-backups` PVC,
 so unpacking in ANY static pod of that namespace is enough - but grep the env-specific
 deployment (`devstats-static-test`/`devstats-static-prod`) to keep the choice deterministic
@@ -1602,12 +1603,13 @@ re-run with `for ctx in prod;` right after §3.2:
 
 ```bash
 for ctx in test prod; do
-  kubectl config use-context "$ctx"; ns="devstats-$ctx"
-  SPOD="$(kubectl -n "$ns" get po -o name | grep "devstats-static-$ctx-" | head -1 | cut -d/ -f2)"
-  kubectl -n "$ns" cp /root/devstats-grafana.tar "$SPOD":/usr/share/nginx/html/backups/devstats-grafana.tar
-  kubectl -n "$ns" exec "$SPOD" -- sh -c 'cd /usr/share/nginx/html/backups && rm -rf grafana && tar xf devstats-grafana.tar && rm devstats-grafana.tar && chmod -R ugo+rwx grafana'
-  kubectl -n "$ns" exec "$SPOD" -- ls /usr/share/nginx/html/backups/grafana
+  ns="devstats-$ctx"; k="kubectl --context linode-$ctx -n $ns"
+  SPOD="$($k get po -o name | grep "devstats-static-$ctx-" | head -1 | cut -d/ -f2)"
+  $k cp devstats-grafana.tar.gz "$SPOD":/usr/share/nginx/html/backups/devstats-grafana.tar.gz
+  $k exec "$SPOD" -- sh -c 'cd /usr/share/nginx/html/backups && rm -rf grafana && gzip -d devstats-grafana.tar.gz && tar xf devstats-grafana.tar && rm devstats-grafana.tar && chmod -R ugo+rwx grafana'
+  $k exec "$SPOD" -- ls /usr/share/nginx/html/backups/grafana
 done
+rm devstats-grafana.tar.gz
 ```
 
 ### 3.4 Restore `affiliations` DB manually (BOTH envs; it is NOT a chart project)

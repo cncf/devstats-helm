@@ -791,7 +791,8 @@ canonical `ADDING_NEW_PROJECTS.md` "Update shared Grafana data" flow):
 
 ```bash
 ./devel/create_grafana_shared_data.sh   # cps sqlitedb/runq/replacer + tars the exact list
-# scp to a node, k cp into the devstats-static-test pod, then inside the pod:
+# gzip -9 it, k cp it into the devstats-static-test pod with kubectl from the workstation (no node
+# hop), gzip -d it there, then inside the pod:
 # rm -rf /grafana && tar xf /devstats-grafana.tar && rm -rf /usr/share/nginx/html/backups/grafana \
 #   && mv /grafana /usr/share/nginx/html/backups/grafana && rm /devstats-grafana.tar \
 #   && chmod -R ugo+rwx /usr/share/nginx/html/backups/grafana/ && echo 'All OK'
