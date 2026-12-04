@@ -6515,3 +6515,23 @@ projects:
   durablePQ: 1
   skipGHAPI: 1
   skipGetRepos: 1
+- proj: agentregistry
+  url: agentregistry
+  db: agentregistry
+  icon: agentregistry
+  org: agentregistry
+  repo: agentregistry-dev/agentregistry
+  cronTest: 58 2,8,14,20 * * *
+  cronProd: "36 0,6,12,18 * * *"
+  affCronTest: 37 5 13 * *
+  affCronProd: "36 3 8 * *"
+  affSkipTemp: "1"
+  disk: 1Gi
+  domains: [0, 1, 0, 0]
+  ga: ""
+  i: 296
+  certNum: 0
+  maxHist: 8
+  durablePQ: 1
+  skipGHAPI: 1
+  skipGetRepos: 1
