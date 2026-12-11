@@ -6005,7 +6005,7 @@ projects:
   url: openchoreo
   db: openchoreo
   icon: openchoreo
-  org: OpenChoreo
+  org: OpenRiti
   repo: openchoreo/openchoreo
   cronTest: 58 2,8,14,20 * * *
   cronProd: 50 5,11,17,23 * * *
