@@ -1,10 +1,14 @@
 #!/bin/bash
 # Usage: [NS=devstats-prod] [RANGE='9 months'] [FROM=0] [TO=<n>] [NCPUS=<n>] ./orphan_restore_seq.sh
-exec 9< "$0"
-if ! flock -n 9
+# flock is a Linux tool: without it (FreeBSD) the script runs without the single-instance lock
+if command -v flock > /dev/null 2>&1
 then
-  echo "another orphan_restore_seq.sh instance is already running, exiting"
-  exit 1
+  exec 9< "$0"
+  if ! flock -n 9
+  then
+    echo "another orphan_restore_seq.sh instance is already running, exiting"
+    exit 1
+  fi
 fi
 NS="${NS:-devstats-prod}"
 RANGE="${RANGE:-9 months}"
